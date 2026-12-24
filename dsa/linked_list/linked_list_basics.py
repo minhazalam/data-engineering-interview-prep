@@ -29,7 +29,7 @@ def insert_at_tail(head: Node, value: int) -> Node:
     while tail.next is not None:
         tail = tail.next
     tail.next = new_node
-    tail = new_node
+    # tail = new_node
     return head
 
 
@@ -52,3 +52,29 @@ while current is not None:
     current = current.next
 
 # print(search_linked_list(head, 40))
+
+
+def delete_at_tail(head: Node | None) -> Node | None:
+    if head is None or head.next is None:
+        return None
+    current = head
+    while current.next and current.next.next is not None:
+        current = current.next
+    current.next = None
+    return head
+
+
+def delete_all_occurrences(head: Node | None, target: int) -> Node | None:
+    prev = None
+    current = head
+    while current is not None:
+        if current.data == target:
+            if prev is None:
+                head = head.next
+            else:
+                prev.next = current.next
+            current = current.next
+        else:
+            prev = current
+            current = current.next
+    return head

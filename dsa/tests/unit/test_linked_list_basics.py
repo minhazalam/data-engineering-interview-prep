@@ -1,9 +1,10 @@
-
 import pytest
 
 from dsa.linked_list.linked_list_basics import (
     Node,
+    delete_all_occurrences,
     delete_at_head,
+    delete_at_tail,
     insert_at_head,
     insert_at_tail,
     search_linked_list,
@@ -44,6 +45,7 @@ def linked_list_to_list(head):
 # Search Linked List Tests
 # -------------------------
 
+
 @pytest.mark.parametrize(
     "values, target, expected",
     [
@@ -64,6 +66,7 @@ def test_search_linked_list(values, target, expected):
 # -------------------------
 # Insert At Head Tests
 # -------------------------
+
 
 def test_insert_at_head_empty_list():
     head = None
@@ -93,6 +96,7 @@ def test_insert_at_head_multiple_times():
 # -------------------------
 # Insert At Tail Tests
 # -------------------------
+
 
 def test_insert_at_tail_empty_list():
     head = None
@@ -131,6 +135,7 @@ def test_insert_at_tail_multiple_times():
 # Delete At Head Tests
 # -------------------------
 
+
 def test_delete_at_head_empty_list():
     head = None
 
@@ -163,3 +168,57 @@ def test_delete_at_head_repeatedly():
     head = delete_at_head(head)
 
     assert head is None
+
+
+def test_delete_at_tail_empty_list():
+    result = delete_at_tail(None)
+
+    assert result is None
+
+
+def test_delete_at_tail_single_node():
+    head = build_linked_list([10])
+
+    result = delete_at_tail(head)
+
+    assert result is None
+
+
+def test_delete_at_tail_two_nodes():
+    head = build_linked_list([10, 20])
+    original_head = head
+
+    result = delete_at_tail(head)
+
+    assert result is original_head
+    assert linked_list_to_list(result) == [10]
+
+
+def test_delete_at_tail_multiple_nodes():
+    head = build_linked_list([10, 20, 30, 40])
+    original_head = head
+
+    result = delete_at_tail(head)
+
+    assert result is original_head
+    assert linked_list_to_list(result) == [10, 20, 30]
+
+
+def test_delete_all_occurrences():
+    head = build_linked_list([20, 20, 10, 20])
+
+    result = delete_all_occurrences(head, 20)
+
+    assert result is not None
+    assert result.data == 10
+    assert linked_list_to_list(result) == [10]
+
+
+def test_delete_all_occurrences_head_unchanged():
+    head = build_linked_list([10, 20, 20, 30])
+
+    original_head = head
+    result = delete_all_occurrences(head, 20)
+
+    assert result is original_head
+    assert linked_list_to_list(result) == [10, 30]
