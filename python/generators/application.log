@@ -1,0 +1,6 @@
+INFO User logged in
+ERROR Database connection failed
+INFO Request completed
+ERROR API timeout
+WARNING High memory usage
+ERROR Invalid transaction
