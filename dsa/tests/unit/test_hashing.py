@@ -1,4 +1,3 @@
-import pytest
 from dsa.hashing.contains_duplicate import contains_duplicate
 from dsa.hashing.two_sum import two_sum
 
